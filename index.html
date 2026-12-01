@@ -2,69 +2,805 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Font Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- High-Intent Buyer SEO -->
-    <title>Excel Automation Consultant India | Python & Streamlit Solutions | Nikhil Waradkar</title>
-    <meta name="description" content="Manufacturing & Operations Automation Specialist with 12+ years of shopfloor, PPC, and SCM experience. I build custom Python Excel automations, Streamlit dashboards, and finite capacity schedulers." />
+    <title>Nikhil Waradkar | Production Planning &amp; Control · SAP PP/MM · Automotive</title>
+    <meta
+      name="description"
+      content="Nikhil Waradkar – PPC and supply chain professional with 12+ years in automotive manufacturing. SAP PP/MM, MPS/MRP, VIN planning and Python-based planning automation. Pune, India."
+    />
+    <meta
+      name="keywords"
+      content="Nikhil Waradkar, Production Planning, PPC, SAP PP/MM, MRP, Supply Chain, Automotive Manufacturing, VIN Planning, Python, Streamlit, Pune"
+    />
     <meta name="author" content="Nikhil Waradkar" />
-    <meta name="keywords" content="Excel Automation Consultant India, Python Excel Automation Pune, Manufacturing Automation Consultant, PPC Automation, Supply Chain Dashboard, Streamlit Manufacturing Dashboard, Production Planning Python, SCM Automation India, Tata Motors, Rheinmetall" />
-    
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nikhil Waradkar | Excel & Manufacturing Automation Consultant" />
-    <meta property="og:description" content="I automate the Excel and reporting work your operations team hates doing every day. Python pipelines, Streamlit dashboards & PPC schedulers backed by 12+ years of manufacturing depth." />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:url" content="https://ngwaradkar.github.io/nikhil/" />
-    
-    <!-- Twitter Card -->
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://ngwaradkar.github.io/nikhil/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Nikhil Waradkar | Production Planning & Control" />
+    <meta property="og:description" content="12+ years in automotive PPC. SAP PP/MM, MRP, VIN planning and planning automation that cut plan preparation time by ~85%." />
+    <meta property="og:image" content="assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nikhil Waradkar | Excel & Manufacturing Automation Consultant" />
-    <meta name="twitter:description" content="Manufacturing & operations automation specialist. Python Excel pipelines, Streamlit dashboards, and PPC/SCM solutions." />
-    
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#050505" />
-
-    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <meta name="twitter:image" content="assets/images/og-image.jpg" />
+    <link rel="icon" href="assets/images/logo/favicon.png" type="image/png" />
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Nikhil Waradkar — Manufacturing & Excel Automation Consultant",
-      "url": "https://ngwaradkar.github.io/nikhil/",
-      "image": "https://ngwaradkar.github.io/nikhil/favicon.svg",
-      "description": "Independent Automation Consultant specializing in Python Excel automation, Streamlit manufacturing dashboards, and PPC/SCM planning systems.",
-      "telephone": "+91-8668634502",
-      "email": "ngwaradkar@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "addressCountry": "IN"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/nikhil-waradkar-268705153/",
-        "https://github.com/ngwaradkar"
-      ],
-      "knowsAbout": [
-        "Python Excel Automation",
-        "Streamlit Dashboards",
-        "Production Planning & Control (PPC)",
-        "Supply Chain Management (SCM)",
-        "Finite Capacity Scheduling",
-        "SAP PP/MM"
-      ],
-      "priceRange": "$$"
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nikhil Waradkar",
+        "jobTitle": "Executive – Production Planning & Control",
+        "worksFor": { "@type": "Organization", "name": "Tata Motors Limited" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
+        "email": "mailto:ngwaradkar@gmail.com",
+        "url": "https://ngwaradkar.github.io/nikhil/",
+        "knowsAbout": ["Production Planning", "SAP PP/MM", "MRP", "Supply Chain", "Python", "Streamlit"]
+      }
     </script>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/swiper-bundle.css" />
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" />
+    <link rel="stylesheet" href="assets/css/aos.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/nikhil.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
+
+  <body class="tw-magic-cursor">
+    <!--==================== Preloader Start ====================-->
+    <div class="preloader">
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path
+          id="preloaderSvg"
+          d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"
+        ></path>
+      </svg>
+      <div class="preloader-heading">
+        <div class="load-text">
+          <span>L</span>
+          <span>o</span>
+          <span>a</span>
+          <span>d</span>
+          <span>i</span>
+          <span>n</span>
+          <span>g</span>
+        </div>
+      </div>
+    </div>
+    <!--==================== Preloader End ====================-->
+
+    <!--==================== Overlay Start ====================-->
+    <div class="overlay"></div>
+    <!--==================== Overlay End ====================-->
+
+    <!--==================== Sidebar Overlay End ====================-->
+    <div class="side-overlay"></div>
+    <!--==================== Sidebar Overlay End ====================-->
+
+    <!--==================== Begin Magic Cursor Start ====================-->
+    <div id="magic-cursor">
+      <div id="ball"></div>
+    </div>
+    <!--==================== Begin Magic Cursor End ====================-->
+
+    <!-- Custom Toast Message start -->
+    <div id="toast-container"></div>
+    <!-- Custom Toast Message End -->
+
+    <!-- ==================== Scroll to Top End Here ==================== -->
+    <div class="back-to-top-wrapper">
+      <button id="back_to_top" type="button" class="back-to-top-btn">
+        <svg
+          width="12"
+          height="7"
+          viewBox="0 0 12 7"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M11 6L6 1L1 6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+    <!-- ==================== Scroll to Top End Here ==================== -->
+
+
+    <!-- ==================== Offcanvas Menu Start ==================== -->
+    <div class="tw-offcanvas-2-area p-relative">
+      <div class="tw-offcanvas-2-bg is-left left-box"></div>
+      <div class="tw-offcanvas-2-bg is-right right-box d-none d-md-block"></div>
+      <div class="tw-offcanvas-2-wrapper">
+        <div class="tw-offcanvas-2-left left-box">
+          <div class="tw-offcanvas-2-left-wrap d-flex justify-content-between align-items-center">
+            <div class="twoffcanvas__logo">
+              <a class="nw-logo nw-logo-light" href="#top">NIKHIL<span>.</span>W</a>
+            </div>
+            <div class="tw-offcanvas-2-close d-md-none text-end">
+              <button class="tw-offcanvas-2-close-btn" aria-label="Close menu">
+                <span class="text"><span class="text-white">close</span></span>
+                <span class="d-inline-block"><span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32.621" height="1.00918" transform="matrix(0.704882 0.709325 -0.704882 0.709325 1.0061 0)" fill="currentcolor" />
+                    <rect width="32.621" height="1.00918" transform="matrix(0.704882 -0.709325 0.704882 0.709325 0 23.2842)" fill="currentcolor" />
+                  </svg>
+                </span></span>
+              </button>
+            </div>
+          </div>
+          <div class="tw-main-menu-mobile menu-hover-active counter-row">
+            <nav></nav>
+          </div>
+        </div>
+        <div class="tw-offcanvas-2-right right-box d-none d-md-block p-relative">
+          <div class="tw-offcanvas-2-close text-end">
+            <button class="tw-offcanvas-2-close-btn" aria-label="Close menu">
+              <span class="text"><span>close</span></span>
+              <span class="d-inline-block"><span>
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9.80859 9.80762L28.1934 28.1924" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9.80859 28.1924L28.1934 9.80761" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span></span>
+            </button>
+          </div>
+          <div class="tw-offcanvas-2-right-inner d-flex flex-column justify-content-between h-100">
+            <div class="twoffcanvas__contact-info">
+              <div class="twoffcanvas__contact-title"><h5 class="text-white">Get in touch</h5></div>
+              <ul>
+                <li>
+                  <span class="text-main-two-600 tw-text-xl"><i class="ph ph-map-pin-line"></i></span>
+                  <span class="text-white">Pune, Maharashtra, India</span>
+                </li>
+                <li>
+                  <span class="text-main-two-600 tw-text-xl"><i class="ph ph-envelope"></i></span>
+                  <a class="text-white" href="mailto:ngwaradkar@gmail.com">ngwaradkar@gmail.com</a>
+                </li>
+                <li>
+                  <span class="text-main-two-600 tw-text-xl"><i class="ph ph-phone-call"></i></span>
+                  <a class="text-white" href="tel:+918668634502">+91 86686 34502</a>
+                </li>
+              </ul>
+            </div>
+            <div class="footer-social">
+              <ul class="tw-gap-2">
+                <li>
+                  <a href="assets/docs/Nikhil_Waradkar_Resume.pdf" target="_blank" rel="noopener">
+                    <span class="active-media d-flex align-items-center tw-gap-1">RESUME <i class="ph ph-arrow-bend-up-right"></i></span>
+                    <span class="hover-media"><i class="ph ph-file-pdf"></i></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/ngwaradkar" target="_blank" rel="noopener">
+                    <span class="active-media d-flex align-items-center tw-gap-1">GITHUB <i class="ph ph-arrow-bend-up-right"></i></span>
+                    <span class="hover-media"><i class="ph ph-github-logo"></i></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:ngwaradkar@gmail.com">
+                    <span class="active-media d-flex align-items-center tw-gap-1">EMAIL <i class="ph ph-arrow-bend-up-right"></i></span>
+                    <span class="hover-media"><i class="ph ph-envelope"></i></span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ==================== Offcanvas Menu End ==================== -->
+
+    <!-- ==================== Header Start ==================== -->
+    <header id="top" class="header header-two header-three tw-transition-all tw-z-99 position-relative">
+      <div class="container tw-container-1800-px">
+        <nav class="d-flex align-items-center justify-content-between position-relative">
+          <div class="header-three-logo tw-rounded-md">
+            <a href="#top" class="nw-logo" aria-label="Nikhil Waradkar – home">NIKHIL<span>.</span>W</a>
+          </div>
+          <div class="header-three-social d-none d-lg-block">
+            <ul class="d-flex tw-gap-205">
+              <li><a class="tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center text-heading tw-text-xl tw-rounded-md" href="mailto:ngwaradkar@gmail.com" aria-label="Email"><i class="ph-bold ph-envelope-simple"></i></a></li>
+              <li><a class="tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center text-heading tw-text-xl tw-rounded-md" href="tel:+918668634502" aria-label="Phone"><i class="ph-bold ph-phone"></i></a></li>
+              <li><a class="tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center text-heading tw-text-xl tw-rounded-md" href="https://github.com/ngwaradkar" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph-bold ph-github-logo"></i></a></li>
+              <li><a class="tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center text-heading tw-text-xl tw-rounded-md" href="https://tmlplanner.streamlit.app" target="_blank" rel="noopener" aria-label="Live planning app"><i class="ph-bold ph-chart-line-up"></i></a></li>
+            </ul>
+          </div>
+          <div class="header-menu d-none">
+            <div class="main-menu">
+              <nav class="tw-main-menu-content">
+                <ul>
+                  <li><a href="#about">About</a></li>
+                  <li><a href="#expertise">Expertise</a></li>
+                  <li><a href="#projects">Projects</a></li>
+                  <li><a href="#journey">Journey</a></li>
+                  <li><a href="#impact">Impact</a></li>
+                  <li><a href="#contact">Contact</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <div class="header-right d-flex align-items-center tw-gap-705">
+            <div class="header-three-menu">
+              <button class="tw-offcanvas-open-btn tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center tw-transition-3 tw-rounded-md" aria-label="Open menu">
+                <span><img class="tw-transition-3" src="assets/images/icons/header-three-toggle.svg" alt="" /></span>
+              </button>
+            </div>
+            <div class="header-three-button d-none d-md-block">
+              <a class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md" href="assets/docs/Nikhil_Waradkar_Resume.pdf" target="_blank" rel="noopener">
+                download cv
+                <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- ==================== Header End ==================== -->
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <!-- ==================== Hero ==================== -->
+        <section class="banner-three-area">
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-xl-12">
+                <div class="banner-three-wrapper position-relative z-1">
+                  <div class="banner-three-man position-absolute start-50 translate-middle-x">
+                    <img src="assets/images/shapes/banner-nikhil.png" alt="Nikhil Waradkar, Production Planning &amp; Control professional" />
+                  </div>
+                  <h1 class="banner-three-title text-black tw-mb-30">planner</h1>
+                  <div class="banner-three-wrap d-flex justify-content-between align-items-end position-relative z-1">
+                    <div class="banner-three-left tw-rounded-lg" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                      <h2 class="banner-three-left-title tw-text-3xl tw-mb-6">
+                        Hello! I'm Nikhil Waradkar, a production planning &amp; supply chain professional from Pune.
+                      </h2>
+                      <div class="banner-three-list">
+                        <ul>
+                          <li class="tw-text-lg fw-medium d-inline-flex align-items-center tw-gap-2 tw-mb-4"><span><img src="assets/images/icons/banner-three-pluse.svg" alt="" /></span>Production Planning &amp; Control</li>
+                          <li class="tw-text-lg fw-medium d-inline-flex align-items-center tw-gap-2 tw-mb-4"><span><img src="assets/images/icons/banner-three-pluse.svg" alt="" /></span>SAP PP/MM · MPS/MRP</li>
+                          <li class="tw-text-lg fw-medium d-inline-flex align-items-center tw-gap-2 tw-mb-4"><span><img src="assets/images/icons/banner-three-pluse.svg" alt="" /></span>VIN Generation &amp; Sequencing</li>
+                          <li class="tw-text-lg fw-medium d-inline-flex align-items-center tw-gap-2 tw-mb-4"><span><img src="assets/images/icons/banner-three-pluse.svg" alt="" /></span>Material &amp; Shortage Management</li>
+                          <li class="tw-text-lg fw-medium d-inline-flex align-items-center tw-gap-2 tw-mb-4"><span><img src="assets/images/icons/banner-three-pluse.svg" alt="" /></span>Planning Automation (Python)</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="banner-three-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                      <h3 class="banner-three-center-title tw-text-120">
+                        Production planning, SAP and automation made smarter.
+                      </h3>
+                      <div class="banner-three-button">
+                        <a class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-lg" href="#projects">
+                          view projects
+                          <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
+                        </a>
+                      </div>
+                    </div>
+                    <div class="banner-three-right tw-rounded-lg" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                      <div class="banner-three-counter-item tw-rounded-md tw-mb-4 position-relative">
+                        <h4 class="banner-three-counter-title tw-text-101 fw-semibold font-heading text-heading tw-mb-2 lh-1">
+                          <span class="purecounter font-heading" data-purecounter-duration="2" data-purecounter-end="12"></span>+
+                        </h4>
+                        <p class="banner-three-counter-paragraph tw-text-lg fw-medium text-heading">Years in Automotive Manufacturing</p>
+                      </div>
+                      <div class="banner-three-counter-item tw-rounded-md tw-mb-4 ms-auto bg-black">
+                        <h4 class="banner-three-counter-title tw-text-101 fw-semibold font-heading text-white tw-mb-2 lh-1">
+                          <span class="purecounter font-heading" data-purecounter-duration="3" data-purecounter-end="393"></span>+
+                        </h4>
+                        <p class="banner-three-counter-paragraph tw-text-lg fw-medium text-white">Part Numbers Planned by Automation</p>
+                      </div>
+                      <div class="banner-three-counter-item tw-rounded-md tw-mb-4">
+                        <h4 class="banner-three-counter-title tw-text-101 fw-semibold font-heading text-heading tw-mb-2 lh-1">
+                          ~<span class="purecounter font-heading" data-purecounter-duration="3" data-purecounter-end="85"></span>%
+                        </h4>
+                        <p class="banner-three-counter-paragraph tw-text-lg fw-medium text-heading">Faster Monthly Plan Preparation</p>
+                      </div>
+                    </div>
+                    <div class="banner-three-line-shape position-absolute start-50 translate-middle-x z-n1">
+                      <img src="assets/images/shapes/banner-three-shape.png" alt="" />
+                      <div class="banner-three-carcel-shape"><div><span></span></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== About ==================== -->
+        <section id="about" class="about-three-area py-120 position-relative z-1">
+          <div class="container tw-container-1800-px">
+            <div class="about-three-top position-relative z-1">
+              <div class="row justify-content-center tw-mb-21">
+                <div class="col-xl-9">
+                  <div class="text-center">
+                    <h2 class="about-three-title text-heading tw-text-15 tw-itm-title tw-itm-anim">
+                      I keep vehicle lines running on plan by aligning demand, capacity and material, then automating the planning work in between.
+                    </h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-6">
+                  <div class="about-three-thumb w-100 tw-clip-anim tw-rounded-lg" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <img class="tw-anim-img w-100 tw-rounded-lg" data-animate="true" src="assets/images/thumbs/about-nikhil.jpg" alt="Portrait of Nikhil Waradkar" />
+                  </div>
+                </div>
+                <div class="col-xl-6">
+                  <div class="about-three-right" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                    <div>
+                      <p class="tw-text-xl tw-mb-10">
+                        I'm a Production Planning &amp; Control (PPC) and supply chain professional with 12+ years across automotive OEM and Tier-1 manufacturing. My core is SAP PP/MM, MPS/MRP, VIN generation planning, material availability, line sequencing and inventory control.
+                      </p>
+                      <p class="tw-text-xl tw-mb-10">
+                        Today I'm Executive – PPC at Tata Motors, Pune, running daily and monthly production plans, shortage management and VIN generation for the TCF-1 and TCF-2 trim, chassis &amp; final assembly lines.
+                      </p>
+                      <p class="tw-text-xl tw-mb-10">
+                        At KSPG Automotive (Rheinmetall) I built Python, Pandas and Streamlit tools that automated planning for 393+ parts across 13 lines. That work cut plan preparation time by ~85% (monthly) and ~73% (weekly). In 2026, Tata Motors recognised me with its Excellence in Digital Transformation Using AI award.
+                      </p>
+                    </div>
+                    <div class="about-three-counter d-inline-block">
+                      <div class="tw-hover-btn-wrapper d-inline-block">
+                        <a class="tw-btn-circle tw-hover-btn-item tw-hover-btn tw-w-160-px tw-h-160-px lh-1 d-inline-flex justify-content-center align-items-center rounded-circle position-relative overflow-hidden border border-1 border-neutral-200" href="#journey">
+                          <span class="d-flex flex-column justify-content-center">
+                            <span class="tw-btn-circle-icon text-heading tw-text-8 tw-transition-3 font-heading fw-medium">12+</span>
+                            <span class="text-heading fw-bold text-center tw-transition-3 tw-text-2xl fw-medium">Years of Experience</span>
+                          </span>
+                          <i class="tw-btn-circle-dot bg-main-two-600"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="about-three-wrap-shape d-flex justify-content-between">
+                <div class="banner-three-counter-item tw-rounded-md position-relative" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                  <h2 class="banner-three-counter-title tw-text-101 fw-semibold font-heading text-heading tw-mb-2 lh-1">
+                    <span class="purecounter font-heading" data-purecounter-duration="3" data-purecounter-end="250"></span>+
+                  </h2>
+                  <p class="banner-three-counter-paragraph tw-text-lg fw-medium text-heading">Planning hours saved per year</p>
+                </div>
+                <div class="banner-three-counter-item tw-rounded-md position-relative" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                  <h2 class="banner-three-counter-title tw-text-101 fw-semibold font-heading text-heading tw-mb-2 lh-1">
+                    <span class="purecounter font-heading" data-purecounter-duration="2" data-purecounter-end="13"></span>
+                  </h2>
+                  <p class="banner-three-counter-paragraph tw-text-lg fw-medium text-heading">Production lines digitised</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img class="about-three-shape position-absolute start-0 w-100" src="assets/images/shapes/about-three-shape.png" alt="" />
+          </div>
+        </section>
+
+        <!-- ==================== Marquee ==================== -->
+        <div class="marquee tw-pt-17 bg-black">
+          <div class="marquee_left d-flex align-items-center justify-content-between tw-gap-16 overflow-hidden">
+            <div><h2 class="marquee-two-title marquee-three-title text-uppercase text-white">Expertise <span class="text-white">-</span></h2></div>
+            <div><h2 class="marquee-two-title marquee-three-title text-uppercase text-stroke">Expertise <span class="text-white">-</span></h2></div>
+            <div><h2 class="marquee-two-title marquee-three-title text-uppercase text-white">Expertise <span class="text-white">-</span></h2></div>
+            <div><h2 class="marquee-two-title marquee-three-title text-uppercase text-stroke">Expertise <span class="text-white">-</span></h2></div>
+            <div><h2 class="marquee-two-title marquee-three-title text-uppercase text-white">Expertise <span class="text-white">-</span></h2></div>
+          </div>
+        </div>
+
+        <!-- ==================== Expertise ==================== -->
+        <section id="expertise" class="service-three-area bg-black pt-120 tw-pb-15">
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-12">
+                <div class="service-three-wrapper">
+                  <div class="service-three-single" data-aos="fade-right" data-aos-duration="2000" data-aos-delay="200">
+                    <div class="service-three-item d-flex justify-content-between align-items-center">
+                      <div class="service-three-content d-flex tw-gap-14">
+                        <div><span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-mt-5 tw-transition-3">01 <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="" /></span></div>
+                        <div>
+                          <h2 class="service-three-title tw-text-15 text-white tw-mb-4"><a href="#projects">Production Planning &amp; Control</a></h2>
+                          <div class="portfolio-list portfolio-two-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">MPS</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Capacity Planning</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Line Sequencing</span></li></ul></div>
+                        </div>
+                      </div>
+                      <div class="service-three-thumb"><a href="#projects"><img src="assets/images/thumbs/svc-ppc.jpg" alt="Gantt-style production schedule across lines" /></a></div>
+                    </div>
+                  </div>
+<div class="service-three-single ms-auto" data-aos="fade-left" data-aos-duration="2000" data-aos-delay="300">
+                    <div class="service-three-item d-flex justify-content-between align-items-center">
+                      <div class="service-three-content d-flex tw-gap-14">
+                        <div><span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-mt-5 tw-transition-3">02 <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="" /></span></div>
+                        <div>
+                          <h2 class="service-three-title tw-text-15 text-white tw-mb-4"><a href="#projects">SAP PP/MM &amp; MRP</a></h2>
+                          <div class="portfolio-list portfolio-two-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">MRP Runs</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Planned Orders</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Inventory Control</span></li></ul></div>
+                        </div>
+                      </div>
+                      <div class="service-three-thumb"><a href="#projects"><img src="assets/images/thumbs/svc-sap.jpg" alt="SAP MRP run with material coverage status" /></a></div>
+                    </div>
+                  </div>
+<div class="service-three-single" data-aos="fade-right" data-aos-duration="2000" data-aos-delay="400">
+                    <div class="service-three-item d-flex justify-content-between align-items-center">
+                      <div class="service-three-content d-flex tw-gap-14">
+                        <div><span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-mt-5 tw-transition-3">03 <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="" /></span></div>
+                        <div>
+                          <h2 class="service-three-title tw-text-15 text-white tw-mb-4"><a href="#projects">VIN Planning &amp; Vehicle Flow</a></h2>
+                          <div class="portfolio-list portfolio-two-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">3-Day Rolling Plan</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">TCF-1 / TCF-2</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">BIW → Dispatch</span></li></ul></div>
+                        </div>
+                      </div>
+                      <div class="service-three-thumb"><a href="#projects"><img src="assets/images/thumbs/svc-vin.jpg" alt="Vehicle flow from BIW to dispatch" /></a></div>
+                    </div>
+                  </div>
+<div class="service-three-single ms-auto" data-aos="fade-left" data-aos-duration="2000" data-aos-delay="500">
+                    <div class="service-three-item d-flex justify-content-between align-items-center">
+                      <div class="service-three-content d-flex tw-gap-14">
+                        <div><span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-mt-5 tw-transition-3">04 <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="" /></span></div>
+                        <div>
+                          <h2 class="service-three-title tw-text-15 text-white tw-mb-4"><a href="#projects">Planning Automation</a></h2>
+                          <div class="portfolio-list portfolio-two-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Python &amp; Pandas</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Streamlit</span></li><li><span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 nw-tag">Plotly</span></li></ul></div>
+                        </div>
+                      </div>
+                      <div class="service-three-thumb"><a href="#projects"><img src="assets/images/thumbs/svc-auto.jpg" alt="Python code automating a production plan" /></a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Projects ==================== -->
+        <section id="projects" class="portfolio-three-area py-120 position-relative z-1">
+          <div class="portfolio-three-shape position-absolute top-0 z-n1">
+            <h3 class="portfolio-three-shape-title">tools</h3>
+          </div>
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-xl-12">
+                <div class="portfolio-three-wrapper d-flex justify-content-between flex-wrap align-items-start position-relative z-1">
+                  <div class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
+                    <div class="portfolio-three-wrap d-flex justify-content-between flex-wrap row-gap-2">
+                      <div class="tw-mb-6">
+                        <p class="nw-eyebrow">KSPG Automotive</p>
+                        <h2 class="tw-text-605 fw-medium tw-mb-4"><a class="hover-text-main-two-600" href="#contact">Monthly Production Planning Tool</a></h2>
+                        <div class="portfolio-three-list portfolio-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Python</span></li><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Streamlit</span></li></ul></div>
+                        <p class="nw-desc">Date-wise schedule for 393+ parts across 13 lines and 27 working days, with campaign visibility, KPIs and exportable plans.</p>
+                      </div>
+                      <div><div class="portfolio-three-button"><a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white" href="#contact" aria-label="Monthly Production Planning Tool"><i class="ph ph-arrow-up-right"></i></a></div></div>
+                    </div>
+                    <div class="portfolio-three-thumb"><a class="d-block cursor-hide tw-rounded-lg" href="#contact"><img class="w-100 tw-rounded-lg" src="assets/images/thumbs/proj-1.jpg" alt="Monthly Production Planning Tool – illustrative screen" /></a></div>
+                  </div>
+<div class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
+                    <div class="portfolio-three-wrap d-flex justify-content-between flex-wrap row-gap-2">
+                      <div class="tw-mb-6">
+                        <p class="nw-eyebrow">KSPG Automotive</p>
+                        <h2 class="tw-text-605 fw-medium tw-mb-4"><a class="hover-text-main-two-600" href="#contact">Weekly Production Planning Tool</a></h2>
+                        <div class="portfolio-three-list portfolio-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Pandas</span></li><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Plotly</span></li></ul></div>
+                        <p class="nw-desc">Digitised the weekly planning format for 80+ parts over 6 days, with plan vs. actual, efficiency and downtime tracking.</p>
+                      </div>
+                      <div><div class="portfolio-three-button"><a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white" href="#contact" aria-label="Weekly Production Planning Tool"><i class="ph ph-arrow-up-right"></i></a></div></div>
+                    </div>
+                    <div class="portfolio-three-thumb"><a class="d-block cursor-hide tw-rounded-lg" href="#contact"><img class="w-100 tw-rounded-lg" src="assets/images/thumbs/proj-2.jpg" alt="Weekly Production Planning Tool – illustrative screen" /></a></div>
+                  </div>
+<div class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
+                    <div class="portfolio-three-wrap d-flex justify-content-between flex-wrap row-gap-2">
+                      <div class="tw-mb-6">
+                        <p class="nw-eyebrow">KSPG Automotive</p>
+                        <h2 class="tw-text-605 fw-medium tw-mb-4"><a class="hover-text-main-two-600" href="#contact">Shift-wise Production Planner</a></h2>
+                        <div class="portfolio-three-list portfolio-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Real-time</span></li><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Carry-forward</span></li></ul></div>
+                        <p class="nw-desc">Shift-level targets with live efficiency, run-rate projection and shortfall carry-forward for same-day recovery.</p>
+                      </div>
+                      <div><div class="portfolio-three-button"><a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white" href="#contact" aria-label="Shift-wise Production Planner"><i class="ph ph-arrow-up-right"></i></a></div></div>
+                    </div>
+                    <div class="portfolio-three-thumb"><a class="d-block cursor-hide tw-rounded-lg" href="#contact"><img class="w-100 tw-rounded-lg" src="assets/images/thumbs/proj-3.jpg" alt="Shift-wise Production Planner – illustrative screen" /></a></div>
+                  </div>
+<div class="portfolio-three-item tw-rounded-lg tw-mb-705 portfolio-wrapper">
+                    <div class="portfolio-three-wrap d-flex justify-content-between flex-wrap row-gap-2">
+                      <div class="tw-mb-6">
+                        <p class="nw-eyebrow">Tata Motors</p>
+                        <h2 class="tw-text-605 fw-medium tw-mb-4"><a class="hover-text-main-two-600" href="https://tmlplanner.streamlit.app" target="_blank" rel="noopener">TML PPC Digital Applications</a></h2>
+                        <div class="portfolio-three-list portfolio-list"><ul class="d-flex tw-gap-205 flex-wrap"><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">VIN Clearance</span></li><li><span class="text-uppercase text-heading fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-white tw-transition-3 nw-tag">Aging Report</span></li></ul></div>
+                        <p class="nw-desc">Planner dashboard for VIN clearance, FIFO allocation and shortages; holiday-aware aging reports; 3-day rolling VIN plan for TCF-1/TCF-2.</p>
+                      </div>
+                      <div><div class="portfolio-three-button"><a class="portfolio-three-btn tw-w-8 tw-h-8 lh-1 d-inline-flex justify-content-center align-items-center text-heading rounded-circle hover-bg-main-two-600 hover-text-white" href="https://tmlplanner.streamlit.app" target="_blank" rel="noopener" aria-label="TML PPC Digital Applications"><i class="ph ph-arrow-up-right"></i></a></div></div>
+                    </div>
+                    <div class="portfolio-three-thumb"><a class="d-block cursor-hide tw-rounded-lg" href="https://tmlplanner.streamlit.app" target="_blank" rel="noopener"><img class="w-100 tw-rounded-lg" src="assets/images/thumbs/proj-4.jpg" alt="TML PPC Digital Applications – illustrative screen" /></a></div>
+                  </div>
+                  <div class="about-three-counter portfolio-three-counter d-inline-block position-absolute bottom-0 start-0">
+                    <div class="tw-hover-btn-wrapper d-inline-block">
+                      <a class="tw-btn-circle tw-hover-btn-item tw-hover-btn tw-w-160-px tw-h-160-px lh-1 d-inline-flex justify-content-center align-items-center rounded-circle position-relative overflow-hidden" href="https://github.com/ngwaradkar" target="_blank" rel="noopener">
+                        <span class="d-flex flex-column justify-content-center">
+                          <span class="text-heading fw-bold tw-transition-3 tw-text-2xl fw-semibold">More on <br />GitHub <i class="ph ph-arrow-up-right"></i></span>
+                        </span>
+                        <i class="tw-btn-circle-dot bg-main-two-600"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Journey (experience, awards, education) ==================== -->
+        <div id="journey" class="feature-three-area py-120 position-relative z-1">
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-xl-12">
+                <div class="nw-journey-head d-flex justify-content-between align-items-end flex-wrap tw-gap-4">
+                  <h2 class="text-white tw-text-15 mb-0">Career journey</h2>
+                  <p class="nw-muted tw-text-lg mb-0">Experience · Recognition · Education</p>
+                </div>
+                <div class="feature-three-wrapper hover__widget">
+                  <div class="feature-three-single current hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">01</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">Tata Motors</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">Executive – Production Planning &amp; Control</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2026 – Now</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-1.jpg"></div>
+                  </div>
+<div class="feature-three-single hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">02</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">KSPG / Rheinmetall</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">Assistant Manager – Production Planning &amp; Control</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2018 – 2026</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-2.jpg"></div>
+                  </div>
+<div class="feature-three-single hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">03</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">Tata Motors</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">Senior Associate – Production Planning &amp; Control</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2014 – 2018</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-3.jpg"></div>
+                  </div>
+<div class="feature-three-single hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">04</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">Award · Tata Motors</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">Excellence in Digital Transformation Using AI</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2026</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-4.jpg"></div>
+                  </div>
+<div class="feature-three-single hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">05</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">Certification</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">SAP PP/MM – Pune Institute of SAP</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2019</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-5.jpg"></div>
+                  </div>
+<div class="feature-three-single hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">06</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">D. Y. Patil Vidyapeeth</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">BBA – IT &amp; Systems Management</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2023 – 2026</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-6.jpg"></div>
+                  </div>
+<div class="feature-three-single hover__reveal-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="feature-three-item d-flex justify-content-between align-items-center">
+                      <div class="feature-three-left d-flex align-items-center">
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block tw-w-20">07</span></div>
+                        <div><span class="feature-three-text nw-org fw-medium text-white tw-transition-3 d-inline-block">RMCET, Ratnagiri</span></div>
+                        <div><span class="feature-three-text tw-text-605 fw-medium text-white tw-transition-3 d-inline-block">Diploma in Mechanical Engineering</span></div>
+                      </div>
+                      <div><span class="feature-three-text nw-year fw-medium text-white tw-transition-3 d-inline-block">2010 – 2013</span></div>
+                    </div>
+                    <div class="hover__reveal-bg bg-img" data-background-image="assets/images/thumbs/reveal-7.jpg"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== Impact ==================== -->
+        <section id="impact" class="testimonial-three-area pt-120 tw-pb-22">
+          <div class="container tw-container-1800-px">
+            <div class="row justify-content-center tw-mb-21">
+              <div class="col-xl-10">
+                <div class="text-center">
+                  <h2 class="testimonial-three-title text-heading tw-text-15 tw-itm-title tw-itm-anim">
+                    Documented impact from a before/after project study of planning automation at KSPG Automotive
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xl-12">
+                <div class="nw-impact tw-rounded-lg" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                  <div class="nw-impact-row nw-impact-headrow">
+                    <span>Metric</span><span>Before</span><span>After</span><span>Improvement</span>
+                  </div>
+                  <div class="nw-impact-row">
+                    <span>Monthly plan preparation</span><span>6–8 hrs</span><span>60–90 min</span><span class="nw-good">~85% faster</span>
+                  </div>
+                  <div class="nw-impact-row">
+                    <span>Weekly plan preparation</span><span>3–4 hrs</span><span>45–60 min</span><span class="nw-good">~73% faster</span>
+                  </div>
+                  <div class="nw-impact-row">
+                    <span>Deviation detection lag</span><span>8–16 hrs</span><span>4–8 hrs</span><span class="nw-good">~50% shorter</span>
+                  </div>
+                  <div class="nw-impact-row">
+                    <span>Planning effort saved</span><span>Manual workflow</span><span>Automated workflow</span><span class="nw-good">≈250–300 hrs / year</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Tools ==================== -->
+        <section class="brand-three-area brand-two-area pb-120">
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-xl-12">
+                <div class="text-center tw-mb-15">
+                  <h2 class="brand-three-title tw-text-xl tw-char-animation">Systems &amp; tools I work with every day</h2>
+                </div>
+              </div>
+            </div>
+            <div class="row gx-2"><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"><span class="brand-active-media">SAP PP/MM</span><span class="brand-hover-media">SAP PP/MM</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="250"><span class="brand-active-media">IPMS (MES)</span><span class="brand-hover-media">IPMS (MES)</span></div></div><div class="col-xl-2 d-none d-xl-block"></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300"><span class="brand-active-media">MPS / MRP</span><span class="brand-hover-media">MPS / MRP</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="350"><span class="brand-active-media">Python</span><span class="brand-hover-media">Python</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400"><span class="brand-active-media">Pandas</span><span class="brand-hover-media">Pandas</span></div></div></div><div class="row gx-2"><div class="col-xl-2 d-none d-xl-block"></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200"><span class="brand-active-media">Streamlit</span><span class="brand-hover-media">Streamlit</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="250"><span class="brand-active-media">Plotly</span><span class="brand-hover-media">Plotly</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300"><span class="brand-active-media">Excel &amp; OpenPyXL</span><span class="brand-hover-media">Excel &amp; OpenPyXL</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="350"><span class="brand-active-media">GitHub</span><span class="brand-hover-media">GitHub</span></div></div><div class="col-xl-2 col-lg-4 col-md-6 col-6"><div class="brand-item brand-three-item nw-tool position-relative z-1 tw-mb-1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400"><span class="brand-active-media">S/4HANA <small>learning</small></span><span class="brand-hover-media">S/4HANA <small>learning</small></span></div></div></div>
+          </div>
+        </section>
+
+        <!-- ==================== Contact / Footer ==================== -->
+        <section id="contact" class="footer-three-area pt-120 tw-pb-10 position-relative z-1">
+          <div class="container tw-container-1800-px">
+            <div class="row justify-content-between pb-120">
+              <div class="col-xl-5 col-lg-6">
+                <div class="footer-three-top-left tw-me-25" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                  <div class="tw-mb-9">
+                    <h2 class="tw-text-15 text-white tw-char-animation">Let's plan something that ships on time</h2>
+                  </div>
+                  <div class="d-inline-flex align-items-center tw-gap-6 tw-mb-8 flex-wrap">
+                    <a class="tw-text-2xl fw-medium text-main-600 hover-underline hover-text-white" href="mailto:ngwaradkar@gmail.com">ngwaradkar@gmail.com</a>
+                    <span class="tw-text-2xl fw-medium text-main-600">//</span>
+                    <a class="tw-text-2xl fw-medium text-main-600 hover-underline hover-text-white" href="tel:+918668634502">+91 86686 34502</a>
+                  </div>
+                  <p class="nw-roles tw-mb-10">
+                    <span>Open to</span> Production Planner · Senior Production Planner · Production Control Specialist · Manufacturing Planner · Supply Chain Planner · PPC / S&amp;OP Analyst · Planning Automation Specialist
+                  </p>
+                  <div class="footer-three-top-info tw-p-705 tw-rounded-lg d-flex tw-gap-6">
+                    <div class="footer-three-top-thumb tw-w-160-px">
+                      <img class="tw-rounded-lg w-100" src="assets/images/thumbs/footer-nikhil.jpg" alt="Nikhil Waradkar" />
+                    </div>
+                    <div class="footer-three-top-content d-flex justify-content-between flex-column">
+                      <div>
+                        <h3 class="tw-text-xl text-white tw-mb-2">Nikhil Waradkar</h3>
+                        <p class="text-white">Executive – PPC, Tata Motors · Pune</p>
+                      </div>
+                      <div class="footer-three-social">
+                        <ul class="d-flex align-items-center tw-gap-1">
+                          <li><a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-600 hover-text-heading" href="mailto:ngwaradkar@gmail.com" aria-label="Email"><i class="ph ph-envelope-simple"></i></a></li>
+                          <li><a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-600 hover-text-heading" href="https://github.com/ngwaradkar" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a></li>
+                          <li><a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-600 hover-text-heading" href="assets/docs/Nikhil_Waradkar_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume PDF"><i class="ph ph-file-pdf"></i></a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-6 col-lg-6">
+                <div class="footer-three-form" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                  <form id="nw-contact-form" novalidate>
+                    <div class="row">
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <label class="visually-hidden" for="nw-name">Your name</label>
+                          <input id="nw-name" name="name" type="text" required class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2" placeholder="Your Name" />
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <label class="visually-hidden" for="nw-company">Company</label>
+                          <input id="nw-company" name="company" type="text" class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2" placeholder="Company / Role" />
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <label class="visually-hidden" for="nw-msg">Message</label>
+                          <textarea id="nw-msg" name="message" required class="form-control bg-transparent shadow-none tw-h-196-px tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-600 focus-tw-placeholder-text-hidden tw-placeholder-transition-2" placeholder="Message"></textarea>
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="contact-button">
+                          <button type="submit" class="tw-hover-btn bg-main-600 text-heading tw-text-xl fw-bold tw-py-4 tw-px-10 d-inline-flex justify-content-center w-100 hover-text-heading hover-bg-white tw-transition-3 tw-rounded-lg">
+                            send message
+                          </button>
+                          <p class="nw-form-note">Opens your email app with the message ready to send. Nothing is stored on this site.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-three-border tw-px-18 tw-mb-10">
+            <div class="container-fluid gx-0">
+              <div class="row">
+                <div class="col-xl-12">
+                  <div class="footer-three-middile d-flex align-items-center justify-content-between">
+                    <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                      <h4 class="tw-text-2xl text-white tw-mb-2">Quick Links</h4>
+                      <ul class="d-flex tw-gap-2 flex-wrap">
+                        <li><a class="tw-text-lg text-white" href="#about">About,</a></li>
+                        <li><a class="tw-text-lg text-white" href="#expertise">Expertise,</a></li>
+                        <li><a class="tw-text-lg text-white" href="#projects">Projects,</a></li>
+                        <li><a class="tw-text-lg text-white" href="#journey">Journey,</a></li>
+                        <li><a class="tw-text-lg text-white" href="#contact">Contact</a></li>
+                      </ul>
+                    </div>
+                    <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                      <a class="footer-three-back-to-top tw-w-170 tw-h-170 lh-1 d-inline-flex justify-content-center align-items-center bg-main-two-600 text-white tw-text-3xl rounded-circle" href="#top" aria-label="Back to top"><i class="ph ph-arrow-up"></i></a>
+                    </div>
+                    <div class="text-lg-end" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                      <h4 class="tw-text-2xl text-white tw-mb-2">Nikhil Waradkar</h4>
+                      <p class="tw-text-lg text-white">© 2026 Nikhil Waradkar · Pune, India</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="container tw-container-1800-px">
+              <div class="row">
+                <div class="col-xl-12">
+                  <div class="footer-three-bottom">
+                    <h5 class="footer-three-bottom-title text-white">Nikhil Waradkar</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img class="position-absolute top-0 start-0 z-n1" src="assets/images/shapes/footer-three-bg-shape.png" alt="" />
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/phosphor-icon.js"></script>
+    <script src="assets/js/boostrap.bundle.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/magnific-popup.min.js"></script>
+    <script src="assets/js/jquery.marquee.min.js"></script>
+    <script src="assets/js/purecounter.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/gsap/gsap.js"></script>
+    <script src="assets/js/gsap/gsap-scroll-to-plugin.js"></script>
+    <script src="assets/js/gsap/gsap-scroll-smoother.js"></script>
+    <script src="assets/js/gsap/gsap-scroll-trigger.js"></script>
+    <script src="assets/js/gsap/gsap-split-text.js"></script>
+    <script src="assets/js/gsap/chroma.min.js"></script>
+    <script src="assets/js/slider-active.js"></script>
+    <script src="assets/js/custom-gsap.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/tw-cursor.js"></script>
+    <script src="assets/js/nikhil.js"></script>
   </body>
 </html>

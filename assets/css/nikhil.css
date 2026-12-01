@@ -1,0 +1,59 @@
+/* ===== Nikhil Waradkar – personal overrides on the base template ===== */
+.nw-logo{font-family:var(--heading-font);font-weight:800;font-size:26px;letter-spacing:.02em;color:#111;line-height:1;display:inline-block;padding:4px 2px}
+.nw-logo span{color:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l))}
+.nw-logo-light{color:#fff}
+.nw-muted{color:#a9a9a9}
+
+/* hero photo: keep the cut-out crisp and anchored */
+.banner-three-man img{max-width:705px;width:100%;height:auto;display:block}
+
+/* tags that were links in the template are now labels */
+.nw-tag{cursor:default}
+
+/* projects */
+.nw-eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l));font-weight:600;margin-bottom:8px}
+.nw-desc{margin-top:18px;max-width:560px;font-size:17px;line-height:1.55;color:#4a4a4a}
+
+/* journey list */
+.nw-journey-head{margin-bottom:48px}
+.feature-three-text.nw-org{font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd!important;width:300px}
+.feature-three-text.nw-year{font-size:22px;white-space:nowrap}
+@media (max-width:1199px){.feature-three-text.nw-org{width:220px;font-size:16px}}
+@media (max-width:767px){
+  .feature-three-left{flex-wrap:wrap;row-gap:6px}
+  .feature-three-text.nw-org{width:auto;font-size:14px}
+  .feature-three-item{flex-wrap:wrap;gap:8px}
+}
+
+/* impact table */
+.nw-impact{background:#f5f5f5;box-shadow:0 4px 4px 0 rgba(0,0,0,.25),-4px -4px 0 0 rgba(255,255,255,.25);padding:12px 40px}
+.nw-impact-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;padding:26px 0;border-bottom:1px solid #e2e2e2;font-size:22px;color:#111;align-items:center}
+.nw-impact-row:last-child{border-bottom:0}
+.nw-impact-row span:first-child{font-weight:600}
+.nw-impact-headrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b;padding:18px 0}
+.nw-impact-headrow span:first-child{font-weight:400}
+.nw-good{color:hsl(var(--main-two-h),var(--main-two-s),42%);font-weight:700}
+@media (max-width:767px){
+  .nw-impact{padding:8px 20px}
+  .nw-impact-row{grid-template-columns:1fr 1fr;font-size:16px;row-gap:6px}
+  .nw-impact-row span:first-child{grid-column:1/-1}
+  .nw-impact-headrow{display:none}
+}
+
+/* tools tiles (text instead of logos) */
+.nw-tool{height:130px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.nw-tool span{font-family:var(--heading-font);font-size:24px;font-weight:700;color:#111;line-height:1.1;padding:0 10px}
+.nw-tool .brand-hover-media{border-radius:0;color:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l))}
+.nw-tool small{display:block;font-family:var(--body-font);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-top:4px}
+
+/* contact */
+.nw-roles{color:#cfcfcf;font-size:17px;line-height:1.7;max-width:620px}
+.nw-roles span{display:block;color:#fff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.nw-form-note{color:#9a9a9a;font-size:14px;margin-top:14px}
+.footer-three-top-thumb img{aspect-ratio:154/168;object-fit:cover;object-position:center top}
+.footer-three-bottom-title{white-space:nowrap;font-size:clamp(30px,11vw,300px)!important}
+
+/* readable focus */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l));outline-offset:3px}
+/* hero: a little smaller so the face sits under the word, not over it */
+@media (min-width:1200px){.banner-three-man img{max-width:600px}.banner-three-man{inset-block-end:22%}}
