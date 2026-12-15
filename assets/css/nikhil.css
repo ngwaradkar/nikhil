@@ -80,7 +80,7 @@ html.nw-lb-open,html.nw-lb-open body{overflow:hidden}
 .nw-lb-actions .nw-lb-close{background:#fff;color:#111;border-color:#fff}
 .nw-lb-actions .nw-lb-close:hover{background:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l));border-color:transparent}
 .nw-lb.is-single [data-nw-prev],.nw-lb.is-single [data-nw-next]{display:none}
-.nw-lb-stage{flex:1;overflow:auto;overscroll-behavior:contain;padding:24px;outline:0}
+.nw-lb-stage{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:24px;outline:0}
 .nw-lb-stage img{display:block;width:100%;max-width:1600px;height:auto;margin:0 auto;border-radius:6px;background:#1a1a1a;box-shadow:0 0 0 1px #2a2a2a}
 .nw-lb.is-actual .nw-lb-stage img{width:1920px;max-width:none;margin:0}
 .nw-lb.is-loading .nw-lb-stage img{opacity:.35}
@@ -90,6 +90,31 @@ html.nw-lb-open,html.nw-lb-open body{overflow:hidden}
 .nw-lb-strip button:hover{opacity:.9}
 .nw-lb-strip button[aria-selected="true"]{opacity:1;border-color:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l))}
 .nw-lb-strip img{display:block;width:120px;height:69px;object-fit:cover;object-position:top;border-radius:4px}
+.nw-lb-details{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;max-width:1600px;margin:0 auto 20px;padding:28px 32px;border:1px solid #262626;border-radius:10px;background:#151515}
+.nw-lb-d-org{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l))}
+.nw-lb-d-name{margin:0 0 12px;font-size:28px;line-height:1.2;font-weight:600;color:#fff}
+.nw-lb-d-summary{margin:0;max-width:820px;font-size:18px;line-height:1.55;color:#e8e8e8}
+.nw-lb-d-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:20px 0 0;padding:0;list-style:none}
+.nw-lb-d-apps li{padding:14px 16px;border:1px solid #2a2a2a;border-radius:8px;background:#101010}
+.nw-lb-d-apps button{display:flex;align-items:center;gap:10px;width:100%;padding:0;border:0;background:none;color:#fff;font-size:16px;font-weight:600;text-align:left}
+.nw-lb-d-apps button span{margin-left:auto;padding:3px 8px;border:1px solid #3a3a3a;border-radius:6px;font-size:12px;font-weight:600;color:#bdbdbd;white-space:nowrap}
+.nw-lb-d-apps button:hover span{border-color:transparent;background:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l));color:#111}
+.nw-lb-d-apps p{margin:6px 0 0;font-size:15px;line-height:1.5;color:#b8b8b8}
+.nw-lb-d-note{margin:16px 0 0;max-width:820px;font-size:15px;line-height:1.5;color:#9a9a9a}
+.nw-lb-d-side{display:flex;flex-direction:column;gap:6px}
+.nw-lb-d-result{margin-bottom:14px;padding:16px;border-radius:8px;background:#1d1d1d}
+.nw-lb-d-label{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9a9a9a}
+.nw-lb-d-gain{margin:6px 0 2px;font-size:30px;line-height:1.1;font-weight:700;color:hsl(var(--main-two-h),var(--main-two-s),var(--main-two-l))}
+.nw-lb-d-ba{margin:0;font-size:16px;color:#e8e8e8;font-variant-numeric:tabular-nums}
+.nw-lb-d-award{margin:6px 0 0;font-size:15px;line-height:1.5;color:#e8e8e8}
+.nw-lb-d-tech{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.nw-lb-d-tech li{padding:5px 10px;border:1px solid #333;border-radius:999px;font-size:14px;color:#e0e0e0}
+@media (max-width:1100px){
+  .nw-lb-details{grid-template-columns:minmax(0,1fr);gap:16px}
+  .nw-lb-d-side{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:12px}
+  .nw-lb-d-result{margin:0}
+  .nw-lb-d-side>.nw-lb-d-label{width:100%;margin-top:4px}
+}
 @media (max-width:767px){
   .nw-lb-bar{flex-direction:column;gap:10px;padding:12px}
   .nw-lb-title{font-size:16px}
@@ -97,6 +122,14 @@ html.nw-lb-open,html.nw-lb-open body{overflow:hidden}
   .nw-lb-actions{width:100%}
   .nw-lb-actions .nw-lb-close{margin-left:auto}
   .nw-lb-stage{padding:12px}
+  .nw-lb-details{padding:16px;margin-bottom:12px}
+  .nw-lb-d-name{font-size:21px}
+  .nw-lb-d-summary{font-size:16px}
+  .nw-lb-d-apps{grid-template-columns:minmax(0,1fr)}
+  .nw-lb-d-gain{font-size:24px}
+  .nw-lb-project{display:none}
+  .nw-lb-actions{gap:6px}
+  .nw-lb-actions button{height:36px;min-width:36px;padding:0 10px;font-size:13px}
   .nw-lb-strip{padding:8px 12px}
   .nw-lb-strip img{width:84px;height:48px}
   .nw-shot-chip{left:10px;bottom:10px;font-size:11px;padding:6px 10px}

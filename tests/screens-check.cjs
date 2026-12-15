@@ -108,6 +108,83 @@ const imgReady = (page, sel) =>
       });
     }
 
+    // Facts each project's details must state, word for word from the CV.
+    const cvFacts = {
+      monthly: ["393+ part numbers", "13 production lines", "27 working days", "6–8 hrs", "60–90 min", "~85%"],
+      weekly: ["PRH.F.46.00", "80+ part numbers", "6 working days", "3–4 hrs", "45–60 min", "~73%"],
+      shift: ["dynamic targets", "run-rate projection", "carry-forward", "8–16 hrs", "4–8 hrs", "~50%"],
+      tml: ["VIN clearance, FIFO allocation", "BIW→Paint and Paint→PBS", "3-day rolling", "TCF-1 and TCF-2",
+        "Excellence in Digital Transformation Using AI"],
+    };
+    for (const [id, facts] of Object.entries(cvFacts)) {
+      await check(`${id}: project details state the CV facts and sit above a visible screenshot`, async () => {
+        await clickSettled(p, p.locator(`.portfolio-three-thumb a[data-nw-gallery="${id}"]`));
+        await p.waitForSelector(LB);
+        const box = p.locator(`${LB} [data-nw-details]`);
+        assert(await box.isVisible(), "no visible project details");
+        const text = (await box.innerText()).replace(/\s+/g, " ");
+        for (const f of facts) assert(text.includes(f), `details missing "${f}"`);
+        const fs = await box.locator("p").first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+        assert(fs >= 15, `details text only ${fs}px`);
+        await imgReady(p, `${LB} img[data-nw-main]`);
+        const top = await p.locator(`${LB} img[data-nw-main]`).evaluate((e) => e.getBoundingClientRect().top);
+        assert(top < 900 - 150, `screenshot starts at ${Math.round(top)}px, below the first screen`);
+        await p.keyboard.press("Escape");
+        await p.waitForSelector(LB, { state: "detached" });
+      });
+    }
+
+    await check("every screenshot's declared size matches the image file", async () => {
+      for (const id of Object.keys(expected)) {
+        await clickSettled(p, p.locator(`.portfolio-three-thumb a[data-nw-gallery="${id}"]`));
+        await p.waitForSelector(LB);
+        for (let i = 0; i < expected[id]; i++) {
+          await imgReady(p, `${LB} img[data-nw-main]`);
+          const d = await p.locator(`${LB} img[data-nw-main]`).evaluate((e) =>
+            [e.naturalWidth, e.naturalHeight, +e.getAttribute("width"), +e.getAttribute("height"), e.src]);
+          assert(d[0] === d[2] && d[1] === d[3], `${d[4]}: file ${d[0]}x${d[1]}, declared ${d[2]}x${d[3]}`);
+          if (i < expected[id] - 1) await p.keyboard.press("ArrowRight");
+        }
+        await p.keyboard.press("Escape");
+        await p.waitForSelector(LB, { state: "detached" });
+      }
+    });
+
+    await check("tml: screen titles and captions match what the screenshots show", async () => {
+      await clickSettled(p, p.locator('.portfolio-three-thumb a[data-nw-gallery="tml"]'));
+      await p.waitForSelector(LB);
+      const seen = [];
+      for (let i = 0; i < 7; i++) {
+        seen.push(await p.locator(`${LB} .nw-lb-bar`).innerText());
+        await p.keyboard.press("ArrowRight");
+      }
+      const all = seen.join("\n");
+      assert(all.includes("TCF Final Vehicle Summary Report"), "summary report title is not the app's own title");
+      assert(!/last 3 days/i.test(all), "caption says last 3 days; the app asks for the last 2 days");
+      assert(/BIW number/i.test(seen[2]), "float search caption should say it searches by BIW number");
+      await p.keyboard.press("Escape");
+      await p.waitForSelector(LB, { state: "detached" });
+    });
+
+    await check("tml: each app in the details jumps to its screens, and Project details returns", async () => {
+      await clickSettled(p, p.locator('.portfolio-three-thumb a[data-nw-gallery="tml"]'));
+      await p.waitForSelector(LB);
+      await p.locator(`${LB} [data-nw-details] button`, { hasText: "Aging Report" }).click();
+      const label = await p.locator(`${LB} [data-nw-count]`).innerText();
+      assert(label.startsWith("6 /"), `Aging Report opened screen "${label}"`);
+      await imgReady(p, `${LB} img[data-nw-main]`);
+      await p.waitForTimeout(100);
+      const imgTop = await p.locator(`${LB} img[data-nw-main]`).evaluate((e) => e.getBoundingClientRect().top);
+      const stageTop = await p.locator(`${LB} [data-nw-stage]`).evaluate((e) => e.getBoundingClientRect().top);
+      assert(imgTop - stageTop < 40, `screen 6 starts ${Math.round(imgTop - stageTop)}px down the viewer`);
+      await p.locator(`${LB} [data-nw-about]`).click();
+      await p.waitForTimeout(100);
+      const st = await p.locator(`${LB} [data-nw-stage]`).evaluate((e) => e.scrollTop);
+      assert(st === 0, `Project details left the viewer at scrollTop ${st}`);
+      await p.keyboard.press("Escape");
+      await p.waitForSelector(LB, { state: "detached" });
+    });
+
     await check("tml: arrows step through all 7 screens and every one loads", async () => {
       const before = await p.evaluate(() => window.scrollY);
       await clickSettled(p, p.locator('.portfolio-three-thumb a[data-nw-gallery="tml"]'));
@@ -209,6 +286,8 @@ const imgReady = (page, sel) =>
       assert(w >= 340 && w <= 390, `image ${Math.round(w)}px on a 390px screen`);
       const sw = await m.evaluate(() => document.documentElement.scrollWidth);
       assert(sw <= 390, `page scrollWidth ${sw}`);
+      const dw = await m.locator(`${LB} [data-nw-details]`).evaluate((e) => [e.scrollWidth, e.clientWidth]);
+      assert(dw[0] <= dw[1] + 1, `details overflow sideways ${dw[0]} > ${dw[1]}`);
       await m.keyboard.press("Escape");
     });
     await check("no console errors or failed requests (phone)", async () => {
