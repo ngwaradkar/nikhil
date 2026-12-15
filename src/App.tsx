@@ -1,4 +1,9 @@
 import { Header } from "@/components/Header";
+import { Intro } from "@/components/Intro";
+import { ProjectList } from "@/components/ProjectList";
+import { ExperienceTimeline } from "@/components/ExperienceTimeline";
+import { Skills } from "@/components/Skills";
+import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 function App() {
@@ -6,10 +11,11 @@ function App() {
     <div id="top" className="min-h-screen bg-paper text-ink">
       <Header />
       <main>
-        <section id="projects" />
-        <section id="experience" />
-        <section id="skills" />
-        <section id="contact" />
+        <Intro />
+        <ProjectList />
+        <ExperienceTimeline />
+        <Skills />
+        <Contact />
       </main>
       <Footer />
     </div>
