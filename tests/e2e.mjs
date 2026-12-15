@@ -101,6 +101,124 @@ try {
   await check("home: no console errors", async () => {
     assert(home.errors.length === 0, home.errors.join(" | "));
   });
+  await home.close();
+
+  // ---------------- Project view ----------------
+  const ids = [
+    "vin-generation-dashboard",
+    "datewise-planning",
+    "shortage-float-tracker",
+    "vin-production-plan",
+    "paint-aging-analytics",
+    "shiftwise-planner",
+  ];
+  const view = "[data-testid=project-view]";
+  const hashOf = (p) => p.evaluate(() => location.hash);
+
+  const pv = await open(browser, BASE);
+
+  await check("project: clicking the first card opens its view", async () => {
+    await pv.locator("[data-testid=project-card]").first().click();
+    await pv.waitForSelector(view, { timeout: 3000 });
+    const h = await hashOf(pv);
+    assert(h === "#/project/vin-generation-dashboard", `hash was ${h}`);
+  });
+
+  await check("project: first screenshot renders at least 1000px wide", async () => {
+    const img = pv.locator(`${view} [data-testid=screenshot] img`).first();
+    await img.waitFor();
+    const w = await img.evaluate((el) => el.getBoundingClientRect().width);
+    assert(w >= 1000, `rendered width ${w}`);
+  });
+
+  await check("project: ArrowRight / ArrowLeft move between projects", async () => {
+    await pv.keyboard.press("ArrowRight");
+    await pv.waitForFunction(() => location.hash === "#/project/datewise-planning", null, { timeout: 2000 });
+    await pv.keyboard.press("ArrowLeft");
+    await pv.waitForFunction(() => location.hash === "#/project/vin-generation-dashboard", null, { timeout: 2000 });
+  });
+
+  await check("project: Escape closes the view", async () => {
+    await pv.keyboard.press("Escape");
+    await pv.waitForSelector(view, { state: "detached", timeout: 2000 });
+  });
+
+  await check("project: browser Back closes the view and keeps scroll position", async () => {
+    const card = pv.locator("[data-testid=project-card]").nth(2);
+    await card.scrollIntoViewIfNeeded();
+    const before = await pv.evaluate(() => window.scrollY);
+    await card.click();
+    await pv.waitForSelector(view);
+    await pv.goBack();
+    await pv.waitForSelector(view, { state: "detached", timeout: 2000 });
+    await pv.waitForTimeout(150);
+    const after = await pv.evaluate(() => window.scrollY);
+    assert(Math.abs(after - before) < 5, `scrollY ${before} -> ${after}`);
+  });
+
+  await check("project: every screenshot in every project loads", async () => {
+    for (const id of ids) {
+      await pv.evaluate((h) => (location.hash = h), `#/project/${id}`);
+      await pv.waitForSelector(view);
+      const imgs = pv.locator(`${view} [data-testid=screenshot] img`);
+      const n = await imgs.count();
+      assert(n > 0, `${id}: no screenshots`);
+      for (let i = 0; i < n; i++) {
+        await imgs.nth(i).scrollIntoViewIfNeeded();
+        await pv.waitForFunction((el) => el.complete, await imgs.nth(i).elementHandle(), { timeout: 10000 });
+        const w = await imgs.nth(i).evaluate((el) => el.naturalWidth);
+        assert(w > 0, `${id}: screenshot ${i} did not load`);
+      }
+    }
+  });
+
+  await check("project: tall screenshot is full height and the view scrolls", async () => {
+    await pv.evaluate(() => (location.hash = "#/project/vin-production-plan"));
+    await pv.waitForSelector(view);
+    const img = pv.locator(`${view} [data-testid=screenshot] img`).first();
+    const h = await img.evaluate((el) => el.getBoundingClientRect().height);
+    assert(h > 3000, `rendered height ${h}`);
+    const scrolls = await pv.locator(view).evaluate((el) => el.scrollHeight > el.clientHeight + 1000);
+    assert(scrolls, "project view does not scroll");
+  });
+
+  await check("project: clicking a screenshot opens zoom at native size; Escape closes only zoom", async () => {
+    await pv.evaluate(() => (location.hash = "#/project/paint-aging-analytics"));
+    await pv.waitForSelector(view);
+    await pv.locator(`${view} [data-testid=screenshot] img`).first().click();
+    await pv.waitForSelector("[data-testid=zoom-viewer]", { timeout: 2000 });
+    const zimg = pv.locator("[data-testid=zoom-viewer] img");
+    await pv.waitForFunction((el) => el.complete, await zimg.elementHandle());
+    const w = await zimg.evaluate((el) => el.getBoundingClientRect().width);
+    assert(Math.abs(w - 1920) < 2, `zoom width ${w}`);
+    await pv.keyboard.press("Escape");
+    await pv.waitForSelector("[data-testid=zoom-viewer]", { state: "detached", timeout: 2000 });
+    assert((await pv.locator(view).count()) === 1, "project view closed too");
+  });
+
+  await check("project: no console errors while browsing", async () => {
+    assert(pv.errors.length === 0, pv.errors.join(" | "));
+  });
+  await pv.close();
+
+  const deep = await open(browser, `${BASE}#/project/paint-aging-analytics`);
+  await check("deep link: opens the project; Close returns to the home page", async () => {
+    await deep.waitForSelector(view, { timeout: 3000 });
+    await deep.locator("[data-testid=project-close]").click();
+    await deep.waitForSelector(view, { state: "detached", timeout: 2000 });
+    const n = await deep.locator("[data-testid=project-card]").count();
+    assert(n === 6, `found ${n} cards after closing`);
+  });
+  await deep.close();
+
+  const bad = await open(browser, `${BASE}#/project/nope`);
+  await check("unknown project id: home page, no errors", async () => {
+    assert((await bad.locator(view).count()) === 0, "a project view opened");
+    const n = await bad.locator("[data-testid=project-card]").count();
+    assert(n === 6, `found ${n} cards`);
+    assert(bad.errors.length === 0, bad.errors.join(" | "));
+  });
+  await bad.close();
 } finally {
   await browser?.close();
   server.kill();
