@@ -79,6 +79,16 @@ const imgReady = (page, sel) =>
   try {
     const p = await open(browser, { width: 1440, height: 900 });
 
+    await check("page loads nikhil.js and nikhil.css by a version that matches their content", async () => {
+      // A browser keeps site files for up to 10 minutes. Without a version that changes with
+      // the file, a reload can pair the new page with the old script (Projects button dead).
+      const html = require("fs").readFileSync(path.join(root, "index.html"), "utf8");
+      for (const f of ["assets/js/nikhil.js", "assets/css/nikhil.css"]) {
+        const want = require("crypto").createHash("sha1").update(require("fs").readFileSync(path.join(root, f))).digest("hex").slice(0, 8);
+        assert(html.includes(`${f}?v=${want}"`), `${f} is not loaded as ?v=${want} (run tests/stamp-assets.py)`);
+      }
+    });
+
     await check("no project image is labelled illustrative", async () => {
       const alts = await p.$$eval(".portfolio-three-thumb img", (els) => els.map((e) => e.alt + " " + e.src));
       assert(alts.length === 5, `found ${alts.length} project images`);
