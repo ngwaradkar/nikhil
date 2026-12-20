@@ -323,6 +323,7 @@
     setZoom(false);
     selectTab(id);
     go(0);
+    setHash("#project-" + id);
   }
 
   function showPicker() {
@@ -334,6 +335,30 @@
     setZoom(false);
     selectTab(null);
     els.stage.scrollTop = 0;
+    setHash("#all-projects");
+  }
+
+  // Each project has its own address (#project-<id>) so it can be shared and
+  // survives a refresh. replaceState keeps Back from stepping through tabs.
+  function setHash(h) {
+    try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
+  }
+  function fromHash() {
+    var h = location.hash;
+    if (h === "#all-projects") return { open: true, id: null };
+    var m = /^#project-([a-z]+)$/.exec(h);
+    if (m && BY_ID[m[1]]) return { open: true, id: m[1] };
+    return null;
+  }
+
+  // While the viewer is open, everything behind it is inert: Tab and
+  // Shift+Tab stay inside the dialog and screen readers ignore the page.
+  function setBackgroundInert(on) {
+    Array.prototype.forEach.call(document.body.children, function (n) {
+      if (n === lb || n.tagName === "SCRIPT") return;
+      if (on) { if (!n.inert) { n.inert = true; n.setAttribute("data-nw-inert", ""); } }
+      else if (n.hasAttribute("data-nw-inert")) { n.inert = false; n.removeAttribute("data-nw-inert"); }
+    });
   }
 
   function openViewer(id, from) {
@@ -345,6 +370,7 @@
       var s = smoother();
       if (s) s.paused(true);
       document.addEventListener("keydown", onKey, true);
+      setBackgroundInert(true);
     }
     if (id) show(id); else showPicker();
     els.close.focus({ preventScroll: true });
@@ -354,6 +380,8 @@
     if (!lb || !lb.parentNode) return;
     document.removeEventListener("keydown", onKey, true);
     lb.parentNode.removeChild(lb);
+    setBackgroundInert(false);
+    setHash("");
     document.documentElement.classList.remove("nw-lb-open");
     var s = smoother();
     if (s) s.paused(false);
@@ -373,6 +401,18 @@
 
   function onKey(e) {
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab" && lb) {
+      // Fallback for browsers without inert support: wrap focus inside the dialog.
+      var f = lb.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+      f = Array.prototype.filter.call(f, function (x) { return x.offsetParent !== null; });
+      if (f.length) {
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
     if (!current) return;
     if (e.key === "ArrowRight" && current.shots.length > 1) { e.preventDefault(); go(index + 1, true); }
     else if (e.key === "ArrowLeft" && current.shots.length > 1) { e.preventDefault(); go(index - 1, true); }
@@ -400,4 +440,36 @@
     e.stopPropagation();
     openViewer(a.getAttribute("data-nw-gallery"), a);
   }, true);
+
+  function syncFromHash() {
+    var r = fromHash();
+    if (r) openViewer(r.id, document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
+    else if (lb && lb.parentNode) close();
+  }
+  window.addEventListener("hashchange", syncFromHash);
+  if (document.readyState === "complete") syncFromHash();
+  else window.addEventListener("load", syncFromHash);
+})();
+
+// Copy-email buttons, for visitors without a configured mail app.
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-nw-copy]");
+    if (!b) return;
+    e.preventDefault();
+    var text = b.getAttribute("data-nw-copy"), label = b.textContent;
+    function done(ok) {
+      b.textContent = ok ? "Copied ✓" : text;
+      setTimeout(function () { b.textContent = label; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (x) {}
+      document.body.removeChild(t); done(ok);
+    }
+  });
 })();

@@ -30,6 +30,7 @@
   // 01. PreLoader Js
   document.addEventListener("DOMContentLoaded", () => {
     // Create GSAP timeline
+    if (!document.querySelector(".preloader")) return; // loader removed: content shows at once
     const tl = gsap.timeline();
     const svg = document.getElementById("preloaderSvg");
     const curve = "M0 502S175 272 500 272s500 230 500 230V0H0Z";
